@@ -8,7 +8,7 @@ ifeq ($(shell uname -s),Darwin)
 CXX = xcrun --sdk macosx clang++
 endif
 
-CXXFLAGS ?= -std=c++20 -O2 -Wall -Wextra
+CXXFLAGS ?= $(shell cat compile_flags.txt) -O2
 DAY ?= 1
 day := day$(if $(filter 1 2 3 4 5 6 7 8 9,$(DAY)),0)$(DAY)
 sources := $(wildcard src/day*/*.cpp)
@@ -19,7 +19,7 @@ INPUT ?= inputs/$(day).txt
 .PHONY: all run clean
 all: $(bins)
 
-build/%: src/%.cpp
+build/%: src/%.cpp compile_flags.txt Makefile
 	@mkdir -p $(@D)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP $< -o $@ $(LDFLAGS) $(LDLIBS)
 
